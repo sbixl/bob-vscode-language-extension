@@ -1,0 +1,28 @@
+{
+  "name": "bob-buildtool",
+  "displayName": "Bob BuildTool",
+  "description": "Bob BuildTool for VS Code",
+  "version": "1.0.0",
+  "publisher": "sbixl",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "compile": "node esbuild.js",
+    "check-types": "tsc --noEmit",
+    "watch": "node esbuild.js --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.100.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

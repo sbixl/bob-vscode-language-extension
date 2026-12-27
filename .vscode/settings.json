@@ -1,0 +1,22 @@
+{
+	"editor.formatOnSave": true,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+    "[typescript]": {
+        "editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.unicodeHighlight.nonBasicASCII": true,
+        "editor.unicodeHighlight.includeComments": true		
+	},
+    "[javascript]": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },	
+	"files.exclude": {
+		"dist": false
+	},
+	"search.exclude": {
+		"dist": true
+	},
+	// Turn off tsc task auto detection since we have the necessary tasks as npm scripts
+	"js/ts.tsc.autoDetect": "off"
+}
