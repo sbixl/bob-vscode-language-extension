@@ -10,6 +10,9 @@
   "categories": [
     "Other"
   ],
+  "workspaces": [
+    "packages/*"
+  ],
   "main": "./packages/client/out/extension",
   "activationEvents": [
     "onLanguage:yaml"
