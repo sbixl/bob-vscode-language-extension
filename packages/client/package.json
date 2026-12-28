@@ -1,0 +1,23 @@
+{
+	"name": "bob-language-support-client",
+	"description": "VSCode part of the Bob BuildTool language server",
+	"author": "sbixl",
+	"license": "MIT",
+	"version": "0.0.1",
+	"publisher": "sbixl",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/sbixl/bob.buildtool.vscode.plugin.git"
+	},
+	"engines": {
+		"vscode": "^1.100.0"
+	},
+	"dependencies": {
+		"glob": "^11.0.0",
+		"vscode-languageclient": "^9.0.1"
+	},
+	"devDependencies": {
+		"@types/vscode": "^1.100.0",
+		"@vscode/test-electron": "^2.3.9"
+	}
+}
