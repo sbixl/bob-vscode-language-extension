@@ -1,0 +1,20 @@
+{
+  "scopeName": "source.yaml.bob",
+  "patterns": [
+    {
+      "include": "source.yaml"
+    },
+    {
+      "name": "keyword.control.bob",
+      "match": "\\b(inherit|multiPackage|depends|provideTools|provideDeps|root|sandbox)\\b"
+    },
+    {
+      "name": "entity.name.function.bob",
+      "match": "\\b(checkoutScript|buildScript|packageScript|checkoutSCM)\\b"
+    },
+    {
+      "name": "variable.other.bob",
+      "match": "\\$\\{[A-Za-z_][A-Za-z0-9_]*\\}"
+    }
+  ]
+}

@@ -14,9 +14,25 @@
     "packages/*"
   ],
   "main": "./packages/client/out/extension",
-  "activationEvents": [
-    "onLanguage:yaml"
-  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "bob-yaml",
+        "extensions": [
+          ".yaml"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "bob-yaml",
+        "scopeName": "source.yaml.bob",
+        "path": "./syntaxes/bob-yaml.tmLanguage.json"
+      }
+    ]
+  },
+  "activationEvents": [],
   "scripts": {
     "check-types": "tsc --noEmit -p packages/client/tsconfig.json && tsc --noEmit -p packages/server/tsconfig.json && tsc --noEmit -p packages/bob/tsconfig.json",
     "compile": "node esbuild.js",

@@ -21,10 +21,10 @@ export function activate(context: ExtensionContext) {
 
     const clientOptions: LanguageClientOptions = {
         // Register the server for plain text documents
-        documentSelector: [{ scheme: "file", language: "yaml" }],
+        documentSelector: [{ scheme: "file", language: "bob-yaml" }],
         synchronize: {
-            // Notify the server about file changes to '.clientrc files contained in the workspace
-            fileEvents: workspace.createFileSystemWatcher("**/.clientrc"),
+            // Notify the server about file changes to *.yaml files contained in the workspace
+            fileEvents: workspace.createFileSystemWatcher("**/*.yaml"),
         },
     };
 
