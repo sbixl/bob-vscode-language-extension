@@ -1,19 +1,19 @@
 {
-	"name": "bob-language-support-server",
-	"description": "Bob BuildTool language server.",
-	"version": "0.0.1",
-	"author": "sbixl",
-	"license": "MIT",
-	"engines": {
-		"node": "*"
-	},
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/sbixl/bob.buildtool.vscode.plugin.git"
-	},
-	"dependencies": {
-		"vscode-languageserver": "^9.0.1",
-		"vscode-languageserver-textdocument": "^1.0.11"
-	},
-	"scripts": {}
+  "name": "bob-language-support-server",
+  "description": "Bob BuildTool language server.",
+  "version": "0.0.1",
+  "author": "sbixl",
+  "license": "MIT",
+  "engines": {
+    "node": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sbixl/bob.buildtool.vscode.plugin.git"
+  },
+  "dependencies": {
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.11"
+  },
+  "scripts": {}
 }
