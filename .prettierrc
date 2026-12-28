@@ -6,13 +6,13 @@
   "trailingComma": "all",
   "overrides": [
     {
-      "files": "*.json",
+      "files": [ "*.json", "*.jsonc" ],
       "options": {
         "tabWidth": 2
       }
     },
     {
-      "files": "*.{yml,yaml}",
+      "files": [ "*.yml", "*.yaml" ],
       "options": {
         "tabWidth": 2
       }

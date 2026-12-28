@@ -11,5 +11,5 @@
     "type": "git",
     "url": "https://github.com/sbixl/bob.buildtool.vscode.plugin.git"
   },
-  "scripts": {}
+  "scripts": { }
 }

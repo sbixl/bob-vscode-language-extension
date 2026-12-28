@@ -13,7 +13,7 @@
   "workspaces": [
     "packages/*"
   ],
-  "main": "./packages/client/out/extension",
+  "main": "./packages/client/out/extension.js",
   "contributes": {
     "languages": [
       {
@@ -32,7 +32,7 @@
       }
     ]
   },
-  "activationEvents": [],
+  "activationEvents": [ ],
   "scripts": {
     "check-types": "tsc --noEmit -p packages/client/tsconfig.json && tsc --noEmit -p packages/server/tsconfig.json && tsc --noEmit -p packages/bob/tsconfig.json",
     "compile": "node esbuild.js",

@@ -3,7 +3,7 @@
   "tasks": [
     {
       "label": "compile",
-      "dependsOn": ["Build Helper", "npm: compile"],
+      "dependsOn": [ "Build Helper", "npm: compile" ],
       "presentation": {
         "reveal": "never"
       },
