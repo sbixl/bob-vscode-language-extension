@@ -1,8 +1,8 @@
 {
-  "name": "bob-buildtool",
-  "displayName": "Bob BuildTool",
-  "description": "Bob BuildTool for VS Code",
-  "version": "1.0.0",
+  "name": "bob-buildtool-language-extension",
+  "displayName": "Bob BuildTool Language Extension",
+  "description": "Bob BuildTool Language Extension for VS Code",
+  "version": "0.0.1",
   "publisher": "sbixl",
   "engines": {
     "vscode": "^1.100.0"
@@ -10,13 +10,13 @@
   "categories": [
     "Other"
   ],
-  "main": "./dist/extension.js",
+  "main": "./packages/client/out/extension",
   "activationEvents": [
-    "onStartupFinished"
+    "onLanguage:yaml"
   ],
   "scripts": {
+    "check-types": "tsc --noEmit -p packages/client/tsconfig.json && tsc --noEmit -p packages/server/tsconfig.json",
     "compile": "node esbuild.js",
-    "check-types": "tsc --noEmit",
     "watch": "node esbuild.js --watch"
   },
   "devDependencies": {
@@ -24,5 +24,18 @@
     "@types/vscode": "^1.100.0",
     "esbuild": "^0.28.2",
     "typescript": "^5.9.3"
-  }
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sbixl/bob.buildtool.vscode.plugin.git"
+  },
+  "author": "sbixl",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/sbixl/bob.buildtool.vscode.plugin/issues"
+  },
+  "homepage": "https://github.com/sbixl/bob.buildtool.vscode.plugin#readme"
 }
