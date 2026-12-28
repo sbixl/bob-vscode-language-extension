@@ -15,7 +15,7 @@
     "onLanguage:yaml"
   ],
   "scripts": {
-    "check-types": "tsc --noEmit -p packages/client/tsconfig.json && tsc --noEmit -p packages/server/tsconfig.json",
+    "check-types": "tsc --noEmit -p packages/client/tsconfig.json && tsc --noEmit -p packages/server/tsconfig.json && tsc --noEmit -p packages/bob/tsconfig.json",
     "compile": "node esbuild.js",
     "watch": "node esbuild.js --watch"
   },
