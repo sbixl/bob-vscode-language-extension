@@ -1,20 +1,16 @@
 import * as path from "path";
-import { languages, window, workspace, ExtensionContext } from "vscode";
+import { languages, TextDocument, window, workspace, ExtensionContext } from "vscode";
 
-import { LanguageClient, LanguageClientOptions, NotificationType, ServerOptions, TransportKind } from "vscode-languageclient/node";
+import { LanguageClient, LanguageClientOptions, NotificationType0, RequestType, ServerOptions, TransportKind } from "vscode-languageclient/node";
 
 let client: LanguageClient;
 
 type ScriptLanguage = "bash" | "PowerShell" | "python";
 
-interface ScriptLanguageNotification {
-    workspaceUri: string;
-    scriptLanguage: ScriptLanguage;
-}
-
-const scriptLanguageNotification = new NotificationType<ScriptLanguageNotification>("bob/scriptLanguage");
+// The result is null if the file does not belong to a Bob project.
+const scriptLanguageRequest = new RequestType<{ uri: string }, ScriptLanguage | null, void>("bob/scriptLanguage");
+const scriptLanguagesChangedNotification = new NotificationType0("bob/scriptLanguagesChanged");
 const bobYamlLanguageIds = new Set(["yaml", "bob-yaml", "bob-yaml-powershell", "bob-yaml-python"]);
-const workspaceScriptLanguages = new Map<string, ScriptLanguage>();
 
 function bobYamlLanguageId(scriptLanguage: ScriptLanguage): string {
     switch (scriptLanguage) {
@@ -59,45 +55,33 @@ export function activate(context: ExtensionContext) {
 
     client = new LanguageClient("bobLanguageServer", "Bob Language Server", serverOptions, clientOptions);
 
-    client.onNotification(scriptLanguageNotification, async ({ workspaceUri, scriptLanguage }) => {
-        workspaceScriptLanguages.set(workspaceUri, scriptLanguage);
-        const languageId = bobYamlLanguageId(scriptLanguage);
-        const documents = workspace.textDocuments.filter((document) => bobYamlLanguageIds.has(document.languageId) && workspace.getWorkspaceFolder(document.uri)?.uri.toString() === workspaceUri);
+    const updateLanguage = async (document: TextDocument): Promise<void> => {
+        if (document.uri.scheme !== "file" || !bobYamlLanguageIds.has(document.languageId)) {
+            return;
+        }
 
-        outputChannel.appendLine(`Server selected ${scriptLanguage} for ${workspaceUri}. ${documents.length} open Bob YAML document(s) matched.`);
-        await Promise.all(
-            documents
-                .filter((document) => document.languageId !== languageId)
-                .map(async (document) => {
-                    const updatedDocument = await languages.setTextDocumentLanguage(document, languageId);
-                    outputChannel.appendLine(`Changed ${document.uri.toString()} to ${updatedDocument.languageId}.`);
-                }),
-        );
-    });
-
-    context.subscriptions.push(
-        workspace.onDidOpenTextDocument(async (document) => {
-            if (!bobYamlLanguageIds.has(document.languageId)) {
-                return;
-            }
-
-            const folderUri = workspace.getWorkspaceFolder(document.uri)?.uri.toString();
-            const scriptLanguage = folderUri ? workspaceScriptLanguages.get(folderUri) : undefined;
-            outputChannel.appendLine(`Opened ${document.uri.toString()} as ${document.languageId}; workspace scriptLanguage=${scriptLanguage ?? "pending"}.`);
-            if (!scriptLanguage) {
+        try {
+            const scriptLanguage = await client.sendRequest(scriptLanguageRequest, { uri: document.uri.toString() });
+            // Leave YAML files outside of Bob projects alone.
+            if (!scriptLanguage || document.isClosed) {
                 return;
             }
 
             const languageId = bobYamlLanguageId(scriptLanguage);
             if (document.languageId !== languageId) {
-                const updatedDocument = await languages.setTextDocumentLanguage(document, languageId);
-                outputChannel.appendLine(`Restored ${document.uri.toString()} to ${updatedDocument.languageId}.`);
+                await languages.setTextDocumentLanguage(document, languageId);
+                outputChannel.appendLine(`Changed ${document.uri.toString()} to ${languageId}.`);
             }
-        }),
-    );
+        } catch (error) {
+            outputChannel.appendLine(`Could not determine the language of ${document.uri.toString()}: ${error instanceof Error ? error.message : String(error)}`);
+        }
+    };
+    const updateOpenDocuments = () => Promise.all(workspace.textDocuments.map(updateLanguage));
+
+    context.subscriptions.push(client.onNotification(scriptLanguagesChangedNotification, updateOpenDocuments), workspace.onDidOpenTextDocument(updateLanguage));
 
     // Start the client. This will also launch the server
-    client.start();
+    client.start().then(updateOpenDocuments, (error) => outputChannel.appendLine(`Could not start the language server: ${error}`));
 }
 
 export function deactivate(): Thenable<void> | undefined {

@@ -89,6 +89,227 @@
         }
       ]
     },
+    "L:source.yaml.bob.python meta.embedded.block.bob.bash - string - comment, L:source.yaml.bob.python meta.embedded.block.bob.bash string meta.scope.subshell - meta.scope.subshell string - comment": {
+      "patterns": [
+        {
+          "comment": "Left shift in arithmetic expressions, not a heredoc.",
+          "name": "keyword.operator.bitwise.shell",
+          "match": "(?<!<)<<(?![<-])(?=[^\"']*\\)\\))"
+        },
+        {
+          "comment": "Like the built-in heredoc rule, but the terminator may be indented by the YAML block.",
+          "begin": "(?<!<)(<<-?)(?!<)[ \\t]*([\"'])([^\"'\\s]+)(\\2)(.*)$",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.heredoc.quote.shell"
+            },
+            "3": {
+              "name": "punctuation.definition.string.heredoc.delimiter.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.heredoc.quote.shell"
+            },
+            "5": {
+              "patterns": [
+                {
+                  "include": "source.shell#redirect_fix"
+                },
+                {
+                  "include": "source.shell#typical_statements"
+                }
+              ]
+            }
+          },
+          "end": "(?:^|\\G)[ \\t]*(\\3)(?=\\s|;|&|$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.heredoc.delimiter.shell"
+            }
+          },
+          "contentName": "string.quoted.heredoc.shell",
+          "patterns": []
+        },
+        {
+          "comment": "Like the built-in heredoc rule, but the terminator may be indented by the YAML block.",
+          "begin": "(?<!<)(<<-?)(?!<)[ \\t]*(\\\\?)([A-Za-z0-9_][^\\s;&|<>()\"']*)()(.*)$",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.heredoc.shell"
+            },
+            "2": {
+              "name": "punctuation.definition.string.heredoc.quote.shell"
+            },
+            "3": {
+              "name": "punctuation.definition.string.heredoc.delimiter.shell"
+            },
+            "4": {
+              "name": "punctuation.definition.string.heredoc.quote.shell"
+            },
+            "5": {
+              "patterns": [
+                {
+                  "include": "source.shell#redirect_fix"
+                },
+                {
+                  "include": "source.shell#typical_statements"
+                }
+              ]
+            }
+          },
+          "end": "(?:^|\\G)[ \\t]*(\\3)(?=\\s|;|&|$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.heredoc.delimiter.shell"
+            }
+          },
+          "contentName": "string.unquoted.heredoc.shell",
+          "patterns": [
+            {
+              "include": "source.shell#double_quote_escape_char"
+            },
+            {
+              "include": "source.shell#variable"
+            },
+            {
+              "include": "source.shell#interpolation"
+            }
+          ]
+        }
+      ]
+    },
+    "L:source.yaml.bob.python meta.embedded.block.bob.bash - meta.embedded.block.bob.bash string - meta.embedded.block.bob.bash comment - meta.embedded.block.bob.bash meta.statement - meta.embedded.block.bob.bash meta.case, L:source.yaml.bob.python meta.embedded.block.bob.bash meta.case.entry.body.shell - meta.embedded.block.bob.bash meta.case.entry.body.shell string - meta.embedded.block.bob.bash meta.case.entry.body.shell comment - meta.embedded.block.bob.bash meta.case.entry.body.shell meta.statement - meta.embedded.block.bob.bash meta.case.entry.body.shell meta.case, L:source.yaml.bob.python meta.embedded.block.bob.bash meta.function.body.shell - meta.embedded.block.bob.bash meta.function.body.shell string - meta.embedded.block.bob.bash meta.function.body.shell comment - meta.embedded.block.bob.bash meta.function.body.shell meta.statement - meta.embedded.block.bob.bash meta.function.body.shell meta.case, L:source.yaml.bob.python meta.embedded.block.bob.bash meta.parenthese.group.shell - meta.embedded.block.bob.bash meta.parenthese.group.shell string - meta.embedded.block.bob.bash meta.parenthese.group.shell comment - meta.embedded.block.bob.bash meta.parenthese.group.shell meta.statement - meta.embedded.block.bob.bash meta.parenthese.group.shell meta.case, L:source.yaml.bob.python meta.embedded.block.bob.bash meta.scope.subshell - meta.embedded.block.bob.bash meta.scope.subshell string - meta.embedded.block.bob.bash meta.scope.subshell comment - meta.embedded.block.bob.bash meta.scope.subshell meta.statement - meta.embedded.block.bob.bash meta.scope.subshell meta.case": {
+      "patterns": [
+        {
+          "comment": "normal_statement of source.shell, which is anchored with ^, for scripts in nested mappings.",
+          "name": "meta.statement.shell",
+          "begin": "(?!^)\\G[ ]++(?!#|$)(?!(?:nocorrect|function|foreach|repeat|logout|coproc|select|while|pushd|until|case|done|elif|else|esac|popd|then|time|for|end|fi|do|in|if)(?:\\W|$))",
+          "end": "(?=;|\\||&|\\n|\\)|`|\\{|\\}|[ \\t]*#|\\])(?<!\\\\)",
+          "patterns": [
+            {
+              "include": "source.shell#typical_statements"
+            }
+          ]
+        }
+      ]
+    },
+    "L:source.yaml.bob.python meta.embedded.block.bob.python - string - comment": {
+      "patterns": [
+        {
+          "comment": "decorator of source.python, which is anchored with ^, for scripts in nested mappings.",
+          "name": "meta.function.decorator.python",
+          "begin": "(?!^)\\G\\s*((@))\\s*(?=[[:alpha:]_]\\w*)",
+          "end": "(?x)\n  ( \\) )\n    # trailing whitespace and comments are legal\n    (?: (.*?) (?=\\s*(?:\\#|$)) )\n  | (?=\\n|\\#)\n",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.name.function.decorator.python"
+            },
+            "2": {
+              "name": "punctuation.definition.decorator.python"
+            }
+          },
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.arguments.end.python"
+            },
+            "2": {
+              "name": "invalid.illegal.decorator.python"
+            }
+          },
+          "patterns": [
+            {
+              "include": "source.python#decorator-name"
+            },
+            {
+              "include": "source.python#function-arguments"
+            }
+          ]
+        },
+        {
+          "comment": "Soft keywords of source.python for scripts in nested mappings.",
+          "match": "(?!^)\\G\\s*(case|match)(?=\\s*([-+\\w\\d(\\[{'\":#]|$))\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.flow.python"
+            }
+          }
+        }
+      ]
+    },
+    "L:source.yaml.bob.python meta.embedded.block.bob.powershell - string - comment": {
+      "patterns": [
+        {
+          "comment": "function of source.powershell, which is anchored with ^, for scripts in nested mappings.",
+          "begin": "(?!^)\\G(?:\\s*+)(?i)(function|filter|configuration|workflow)\\s+(?:(global|local|script|private):)?((?:\\p{L}|\\d|_|-|\\.)+)",
+          "beginCaptures": {
+            "0": {
+              "name": "meta.function.powershell"
+            },
+            "1": {
+              "name": "storage.type.powershell"
+            },
+            "2": {
+              "name": "storage.modifier.scope.powershell"
+            },
+            "3": {
+              "name": "entity.name.function.powershell"
+            }
+          },
+          "end": "(?=\\{|\\()",
+          "patterns": [
+            {
+              "include": "source.powershell#commentLine"
+            }
+          ]
+        },
+        {
+          "comment": "Like the built-in here-string rule, but the terminator may be indented by the YAML block.",
+          "begin": "(@\")\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.powershell"
+            }
+          },
+          "end": "(?:^|\\G)[ \\t]*(\"@)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.powershell"
+            }
+          },
+          "name": "string.quoted.double.heredoc.powershell",
+          "patterns": [
+            {
+              "include": "source.powershell#variableNoProperty"
+            },
+            {
+              "include": "source.powershell#doubleQuotedStringEscapes"
+            },
+            {
+              "include": "source.powershell#interpolation"
+            }
+          ]
+        },
+        {
+          "comment": "Like the built-in here-string rule, but the terminator may be indented by the YAML block.",
+          "begin": "(@')\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.powershell"
+            }
+          },
+          "end": "(?:^|\\G)[ \\t]*('@)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.powershell"
+            }
+          },
+          "name": "string.quoted.single.heredoc.powershell",
+          "patterns": []
+        }
+      ]
+    },
     "L:source.yaml.bob.python meta.map.key - meta.embedded.block.bob": {
       "patterns": [
         {
