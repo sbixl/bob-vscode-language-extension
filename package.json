@@ -18,21 +18,56 @@
     "languages": [
       {
         "id": "bob-yaml",
-        "extensions": [
-          ".yaml"
-        ],
+        "aliases": [ "Bob YAML (Bash)" ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "bob-yaml-powershell",
+        "aliases": [ "Bob YAML (PowerShell)" ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "bob-yaml-python",
+        "aliases": [ "Bob YAML (Python)" ],
         "configuration": "./language-configuration.json"
       }
     ],
     "grammars": [
       {
         "language": "bob-yaml",
-        "scopeName": "source.yaml.bob",
-        "path": "./syntaxes/bob-yaml.tmLanguage.json"
+        "scopeName": "source.yaml.bob.bash",
+        "path": "./syntaxes/bob-yaml.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.bob.bash": "shellscript",
+          "meta.embedded.block.bob.powershell": "powershell",
+          "meta.embedded.block.bob.python": "python"
+        }
+      },
+      {
+        "language": "bob-yaml-powershell",
+        "scopeName": "source.yaml.bob.powershell",
+        "path": "./syntaxes/bob-yaml.powershell.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.bob.bash": "shellscript",
+          "meta.embedded.block.bob.powershell": "powershell",
+          "meta.embedded.block.bob.python": "python"
+        }
+      },
+      {
+        "language": "bob-yaml-python",
+        "scopeName": "source.yaml.bob.python",
+        "path": "./syntaxes/bob-yaml.python.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.bob.bash": "shellscript",
+          "meta.embedded.block.bob.powershell": "powershell",
+          "meta.embedded.block.bob.python": "python"
+        }
       }
     ]
   },
-  "activationEvents": [ ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "scripts": {
     "check-types": "tsc --noEmit -p packages/client/tsconfig.json && tsc --noEmit -p packages/server/tsconfig.json && tsc --noEmit -p packages/bob/tsconfig.json",
     "compile": "node esbuild.js",

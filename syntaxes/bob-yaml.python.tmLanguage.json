@@ -1,0 +1,118 @@
+{
+  "scopeName": "source.yaml.bob.python",
+  "injections": {
+    "L:source.yaml.bob.python - meta.embedded.block.bob - string - comment": {
+      "patterns": [
+        {
+          "contentName": "meta.embedded.block.bob.bash",
+          "begin": "(?:^|\\G)([ ]*)((?:checkout|build|package)(?:Script|Setup)Bash|fingerprintScriptBash)([ ]*:[ ]*)([|>](?:[1-9][+-]?|[+-][1-9]?)?)[ ]*(?:[ ]#.*)?$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.function.bob"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "while": "(?:^|\\G)(?=\\1[ ]|[ ]*$)",
+          "patterns": [
+            {
+              "include": "source.shell"
+            }
+          ]
+        },
+        {
+          "contentName": "meta.embedded.block.bob.powershell",
+          "begin": "(?:^|\\G)([ ]*)((?:checkout|build|package)(?:Script|Setup)Pwsh|fingerprintScriptPwsh)([ ]*:[ ]*)([|>](?:[1-9][+-]?|[+-][1-9]?)?)[ ]*(?:[ ]#.*)?$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.function.bob"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "while": "(?:^|\\G)(?=\\1[ ]|[ ]*$)",
+          "patterns": [
+            {
+              "include": "source.powershell"
+            }
+          ]
+        },
+        {
+          "contentName": "meta.embedded.block.bob.python",
+          "begin": "(?:^|\\G)([ ]*)((?:checkout|build|package)(?:Script|Setup)Python|fingerprintScriptPython)([ ]*:[ ]*)([|>](?:[1-9][+-]?|[+-][1-9]?)?)[ ]*(?:[ ]#.*)?$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.function.bob"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "while": "(?:^|\\G)(?=\\1[ ]|[ ]*$)",
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        },
+        {
+          "contentName": "meta.embedded.block.bob.python",
+          "begin": "(?:^|\\G)([ ]*)((?:checkout|build|package)(?:Script|Setup)|fingerprintScript)([ ]*:[ ]*)([|>](?:[1-9][+-]?|[+-][1-9]?)?)[ ]*(?:[ ]#.*)?$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.function.bob"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "while": "(?:^|\\G)(?=\\1[ ]|[ ]*$)",
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        }
+      ]
+    },
+    "L:source.yaml.bob.python meta.map.key - meta.embedded.block.bob": {
+      "patterns": [
+        {
+          "name": "keyword.control.bob",
+          "match": "\\b(inherit|multiPackage|depends|provideTools|provideDeps|root|sandbox)\\b(?=[ ]*:)"
+        },
+        {
+          "name": "entity.name.function.bob",
+          "match": "\\b(?:(?:checkout|build|package)(?:Script|Setup)|fingerprintScript)(?:Bash|Pwsh|Python)?\\b(?=[ ]*:)|\\bcheckoutSCM\\b(?=[ ]*:)"
+        }
+      ]
+    },
+    "L:source.yaml.bob.python string - meta.embedded.block.bob": {
+      "patterns": [
+        {
+          "name": "variable.other.bob",
+          "match": "\\$\\{[A-Za-z_][A-Za-z0-9_]*\\}"
+        }
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "include": "source.yaml"
+    }
+  ]
+}
