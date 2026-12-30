@@ -8,11 +8,14 @@ let client: LanguageClient;
 
 type ScriptLanguage = "bash" | "PowerShell" | "python";
 
-// The result is null if the file does not belong to a Bob project.
+/** Asks the server for the script language of a file. The result is null if the file does not belong to a Bob project. */
 const scriptLanguageRequest = new RequestType<{ uri: string }, ScriptLanguage | null, void>("bob/scriptLanguage");
+/** Sent by the server when a file changed that may affect the script language of other files. */
 const scriptLanguagesChangedNotification = new NotificationType0("bob/scriptLanguagesChanged");
+/** Language IDs of documents that may be Bob files. New documents start as plain "yaml" until the server has recognized them. */
 const bobYamlLanguageIds = new Set(["yaml", "bob-yaml", "bob-yaml-powershell", "bob-yaml-python"]);
 
+/** Maps a script language to the ID of the VS Code language that highlights scripts without a language suffix accordingly. */
 function bobYamlLanguageId(scriptLanguage: ScriptLanguage): string {
     switch (scriptLanguage) {
         case "PowerShell":
@@ -24,6 +27,7 @@ function bobYamlLanguageId(scriptLanguage: ScriptLanguage): string {
     }
 }
 
+/** Entry point of the extension. Starts the language server and registers the code completion for embedded scripts. */
 export function activate(context: ExtensionContext) {
     const outputChannel = window.createOutputChannel("Bob Language Support");
     context.subscriptions.push(outputChannel);
@@ -41,7 +45,7 @@ export function activate(context: ExtensionContext) {
     };
 
     const clientOptions: LanguageClientOptions = {
-        // Register the server for plain text documents
+        // Register the server for Bob YAML files, regardless of their script language
         documentSelector: [
             { scheme: "file", language: "bob-yaml" },
             { scheme: "file", language: "bob-yaml-powershell" },
@@ -55,6 +59,7 @@ export function activate(context: ExtensionContext) {
 
     client = new LanguageClient("bobLanguageServer", "Bob Language Server", serverOptions, clientOptions);
 
+    /** Switches a YAML document that belongs to a Bob project to the Bob language matching its script language. */
     const updateLanguage = async (document: TextDocument): Promise<void> => {
         if (document.uri.scheme !== "file" || !bobYamlLanguageIds.has(document.languageId)) {
             return;
@@ -85,6 +90,7 @@ export function activate(context: ExtensionContext) {
     client.start().then(updateOpenDocuments, (error) => outputChannel.appendLine(`Could not start the language server: ${error}`));
 }
 
+/** Called by VS Code when the extension is shut down. Stops the language server. */
 export function deactivate(): Thenable<void> | undefined {
     if (!client) {
         return undefined;

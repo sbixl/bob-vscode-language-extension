@@ -4,9 +4,10 @@ import { resolveScriptLanguage, ScriptLanguage } from "./scriptLanguage";
 
 const connection = createConnection(ProposedFeatures.all);
 
+/** Pending notification about changed files, see onDidChangeWatchedFiles. */
 let refreshTimer: NodeJS.Timeout | undefined;
 
-// Returns null if the file does not belong to a Bob project.
+// Custom request of the client. Returns null if the file does not belong to a Bob project.
 connection.onRequest("bob/scriptLanguage", async ({ uri }: { uri: string }): Promise<ScriptLanguage | null> => {
     return (await resolveScriptLanguage(fileURLToPath(uri))) ?? null;
 });
@@ -42,6 +43,7 @@ connection.onDidChangeConfiguration((change) => {
 });
 
 connection.languages.diagnostics.on(async (params) => {
+    // Diagnostics are not implemented yet.
     console.log(`Received diagnostics request for ${params.textDocument.uri}`);
     return {
         kind: DocumentDiagnosticReportKind.Full,

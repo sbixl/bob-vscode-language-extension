@@ -17,14 +17,17 @@ import {
 } from "vscode";
 import { EmbeddedLanguage, findScriptBlock, ScriptBlock } from "./scriptBlock";
 
+/** Default script languages of the Bob YAML languages. */
 const DOCUMENT_LANGUAGES: Record<string, EmbeddedLanguage> = {
     "bob-yaml": "shellscript",
     "bob-yaml-powershell": "powershell",
     "bob-yaml-python": "python",
 };
+/** Extensions of the temporary files. */
 const FILE_EXTENSIONS: Record<EmbeddedLanguage, string> = { shellscript: "sh", powershell: "ps1", python: "py" };
 /** Time in milliseconds to wait for diagnostics of a script, which may have none. */
 const DIAGNOSTICS_TIMEOUT = 10_000;
+/** Characters that request completions while typing, in addition to word characters. */
 const TRIGGER_CHARACTERS = [".", "-", ":", "$", "/", "\\"];
 
 /**
@@ -36,6 +39,7 @@ const TRIGGER_CHARACTERS = [".", "-", ":", "$", "/", "\\"];
 class EmbeddedCompletionProvider implements CompletionItemProvider {
     private requestCount = 0;
 
+    /** @param directory Directory for the temporary script files. */
     constructor(private readonly directory: Uri) {}
 
     async provideCompletionItems(document: TextDocument, position: Position, token: CancellationToken, context: CompletionContext): Promise<CompletionList | undefined> {
@@ -98,11 +102,13 @@ function closeAfterDiagnostics(document: TextDocument): void {
     const timer = setTimeout(close, DIAGNOSTICS_TIMEOUT);
 }
 
+/** Converts a range of the script into the corresponding range of the YAML document. */
 function toYamlRange(range: Range, block: ScriptBlock): Range {
     const convert = (position: Position) => new Position(position.line + block.firstLine, position.character + block.indent);
     return new Range(convert(range.start), convert(range.end));
 }
 
+/** Adapts a completion item of the script to the YAML document. Modifies and returns the given item. */
 function toYamlItem(item: CompletionItem, block: ScriptBlock): CompletionItem {
     // VS Code also sets the deprecated textEdit, which would take precedence over the converted range.
     item.textEdit = undefined;
@@ -120,6 +126,11 @@ function toYamlItem(item: CompletionItem, block: ScriptBlock): CompletionItem {
     return item;
 }
 
+/**
+ * Registers the code completion for scripts in Bob YAML files.
+ *
+ * @param storageUri Storage directory of the extension, in which the temporary script files are created.
+ */
 export function registerEmbeddedCompletion(storageUri: Uri): Disposable {
     const selector = Object.keys(DOCUMENT_LANGUAGES).map((language) => ({ scheme: "file", language }));
     // The storage may have the scheme "vscode-userdata", which Pylance does not support.
