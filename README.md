@@ -10,9 +10,9 @@ Edit the scripts in your [Bob BuildTool](https://github.com/BobBuildTool/bob) re
 
 - **Syntax highlighting** for the scripts embedded in recipes and classes.
 - **Code completion** inside these scripts, provided by the language extensions you already use.
-- **Automatic language detection.** The extension determines the language of your scripts by Bob's own rules. It takes `scriptLanguage` in recipes, classes and `config.yaml` into account, including inheritance, layers and `multiPackage`.
+- **Automatic language detection** that follows Bob's own rules, including inheritance, layers and `multiPackage`.
 
-A recipe can also mix languages. Each script is highlighted and completed in its own language:
+If a recipe provides its scripts in several languages, each one is highlighted and completed in its own language:
 
 ```yaml
 buildScriptBash: |
@@ -30,6 +30,15 @@ buildScriptPwsh: |
 
 A folder is recognized as a Bob project if it contains a `recipes` directory and at least one of `config.yaml`, `default.yaml` or `classes`. Other YAML files are left alone.
 
+## How the script language is determined
+
+The language of scripts with a suffix, such as `buildScriptBash`, `buildScriptPwsh` or `buildScriptPython`, is given by the suffix. For scripts without a suffix, such as `buildScript`, the first of these settings that is present applies, just like in Bob:
+
+1. `scriptLanguage` in the [recipe](https://bob-build-tool.readthedocs.io/en/latest/manual/configuration.html#configuration-recipes-scriptlanguage)
+2. `scriptLanguage` in the classes that the recipe inherits
+3. `scriptLanguage` in [`config.yaml`](https://bob-build-tool.readthedocs.io/en/latest/manual/configuration.html#configuration-config-scriptlanguage). Recipes in a layer use the `config.yaml` of that layer.
+4. Bash, which is Bob's default
+
 ## Code completion
 
 Highlighting works out of the box. Completions come from the extension that is installed for the respective language:
@@ -43,8 +52,8 @@ Highlighting works out of the box. Completions come from the extension that is i
 ## Known limitations
 
 - Scripts must be written as YAML block scalars (`|` or `>`).
-- Scripts without a language suffix, such as `buildScript`, all use the same language within a file. This matters only if the packages of a `multiPackage` recipe use different languages.
-- The language of a class can depend on the recipe that inherits it. In class files, the extension uses the language set by the class or its parent classes, and otherwise the project default.
+- If the packages of a `multiPackage` recipe use different languages, all scripts without a suffix in that file are treated as the language that applies to the top level of the recipe.
+- A class file does not reveal which recipes inherit the class. Its scripts without a suffix use the `scriptLanguage` of the class or its parent classes, or else the one in `config.yaml`, even if an inheriting recipe sets a different language.
 
 ## Troubleshooting
 
