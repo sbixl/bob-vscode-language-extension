@@ -79,7 +79,8 @@
     "check-types": "tsc --noEmit -p packages/client/tsconfig.json && tsc --noEmit -p packages/server/tsconfig.json && tsc --noEmit -p packages/bob/tsconfig.json",
     "compile": "node esbuild.js",
     "watch": "node esbuild.js --watch",
-    "vscode:prepublish": "npm run check-types && npm run compile",
+    "test": "node test.js",
+    "vscode:prepublish": "npm run check-types && npm test && npm run compile",
     "package": "npx @vscode/vsce package --no-dependencies"
   },
   "devDependencies": {
