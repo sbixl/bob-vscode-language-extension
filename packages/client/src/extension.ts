@@ -2,6 +2,7 @@ import * as path from "path";
 import { languages, TextDocument, window, workspace, ExtensionContext } from "vscode";
 
 import { LanguageClient, LanguageClientOptions, NotificationType0, RequestType, ServerOptions, TransportKind } from "vscode-languageclient/node";
+import { registerEmbeddedCompletion } from "./embeddedCompletion";
 
 let client: LanguageClient;
 
@@ -24,7 +25,6 @@ function bobYamlLanguageId(scriptLanguage: ScriptLanguage): string {
 }
 
 export function activate(context: ExtensionContext) {
-    console.log('Congratulations, your extension "bob-language-support-client" is now active!');
     const outputChannel = window.createOutputChannel("Bob Language Support");
     context.subscriptions.push(outputChannel);
     outputChannel.appendLine("Client activated.");
@@ -79,6 +79,7 @@ export function activate(context: ExtensionContext) {
     const updateOpenDocuments = () => Promise.all(workspace.textDocuments.map(updateLanguage));
 
     context.subscriptions.push(client.onNotification(scriptLanguagesChangedNotification, updateOpenDocuments), workspace.onDidOpenTextDocument(updateLanguage));
+    context.subscriptions.push(registerEmbeddedCompletion(context.globalStorageUri));
 
     // Start the client. This will also launch the server
     client.start().then(updateOpenDocuments, (error) => outputChannel.appendLine(`Could not start the language server: ${error}`));

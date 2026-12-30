@@ -16,9 +16,6 @@ connection.onInitialize((params: InitializeParams) => {
     const result: InitializeResult = {
         capabilities: {
             textDocumentSync: TextDocumentSyncKind.Incremental,
-            completionProvider: {
-                resolveProvider: true,
-            },
             diagnosticProvider: {
                 interFileDependencies: false,
                 workspaceDiagnostics: false,
