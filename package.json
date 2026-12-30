@@ -1,14 +1,21 @@
 {
   "name": "bob-buildtool-language-extension",
   "displayName": "Bob BuildTool Language Extension",
-  "description": "Bob BuildTool Language Extension for VS Code",
+  "description": "Syntax highlighting and code completion for Bash, PowerShell and Python scripts in Bob BuildTool YAML files",
   "version": "0.0.1",
   "publisher": "sbixl",
   "engines": {
     "vscode": "^1.100.0"
   },
   "categories": [
-    "Other"
+    "Programming Languages"
+  ],
+  "keywords": [
+    "bob",
+    "bob buildtool",
+    "build",
+    "recipe",
+    "yaml"
   ],
   "workspaces": [
     "packages/*"
@@ -71,7 +78,9 @@
   "scripts": {
     "check-types": "tsc --noEmit -p packages/client/tsconfig.json && tsc --noEmit -p packages/server/tsconfig.json && tsc --noEmit -p packages/bob/tsconfig.json",
     "compile": "node esbuild.js",
-    "watch": "node esbuild.js --watch"
+    "watch": "node esbuild.js --watch",
+    "vscode:prepublish": "npm run check-types && npm run compile",
+    "package": "npx @vscode/vsce package --no-dependencies"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

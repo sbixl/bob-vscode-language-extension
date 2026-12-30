@@ -1,9 +1,11 @@
-.vscode/**
-src/**
-.gitignore
-.yarnrc
-**/tsconfig.json
-**/eslint.config.mjs
-**/*.map
-**/*.ts
-**/.vscode-test.*
+# esbuild bundles all dependencies, so only list what the extension needs at runtime.
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!language-configuration.json
+!syntaxes/**
+!icons/**
+!packages/client/out/extension.js
+!packages/server/out/server.js

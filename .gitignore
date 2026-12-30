@@ -2,6 +2,7 @@
 node_modules/
 
 # Build outputs
+*.vsix
 dist/
 packages/*/out/
 packages/*/dist/
