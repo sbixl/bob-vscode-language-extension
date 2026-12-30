@@ -19,6 +19,11 @@
   },
   // Turn off tsc task auto detection since we have the necessary tasks as npm scripts
   "js/ts.tsc.autoDetect": "off",
+  // Show the unit tests in the Test Explorer (requires the extension connor4312.nodejs-testing)
+  "nodejs-testing.include": [ "packages" ],
+  "nodejs-testing.extensions": [
+    { "extensions": [ "ts" ], "parameters": [ "--import", "tsx" ] }
+  ],
   "json.format.keepLines": true,
   "[json]": {
     "editor.defaultFormatter": "vscode.json-language-features",

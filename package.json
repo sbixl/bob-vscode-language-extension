@@ -87,6 +87,7 @@
     "@types/node": "^26.6.12",
     "@types/vscode": "^1.100.0",
     "esbuild": "^0.28.2",
+    "tsx": "^4.23.18",
     "typescript": "^5.9.3"
   },
   "dependencies": {
