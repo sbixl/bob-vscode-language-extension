@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # Must not be newer than the VS Code version in "engines", otherwise the extension cannot be packaged.
+      - dependency-name: "@types/vscode"
+    groups:
+      # Major updates may need changes in the code and get a pull request of their own.
+      npm:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
