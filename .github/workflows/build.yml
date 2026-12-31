@@ -1,4 +1,4 @@
-name: CI
+name: Build
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  build:
     strategy:
       # Show the results of all systems, even if one of them fails.
       fail-fast: false
@@ -24,24 +24,14 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run check-types
+      # Never offer an extension whose tests fail. Other runs leave the tests to the workflow "Test".
       - run: npm test
-      - run: npm run compile
-
-  package:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
+        if: github.event_name == 'workflow_dispatch'
+      # Includes the type check.
       - run: npm run package
       # Download the extension from the summary page of the workflow run.
       - uses: actions/upload-artifact@v7
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && matrix.os == 'ubuntu-latest'
         with:
           path: "*.vsix"
           archive: false

@@ -1,6 +1,7 @@
 # Bob BuildTool Language Extension
 
-[![CI](https://github.com/sbixl/bob-vscode-language-extension/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sbixl/bob-vscode-language-extension/actions/workflows/ci.yml?query=branch%3Amain)
+[![Build](https://github.com/sbixl/bob-vscode-language-extension/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sbixl/bob-vscode-language-extension/actions/workflows/build.yml?query=branch%3Amain)
+[![Test](https://github.com/sbixl/bob-vscode-language-extension/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/sbixl/bob-vscode-language-extension/actions/workflows/test.yml?query=branch%3Amain)
 
 Edit the scripts in your [Bob BuildTool](https://github.com/BobBuildTool/bob) recipes as comfortably as standalone script files, with syntax highlighting and code completion for Bash, PowerShell and Python right inside the YAML.
 

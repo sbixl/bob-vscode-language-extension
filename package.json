@@ -80,7 +80,7 @@
     "compile": "node esbuild.js",
     "watch": "node esbuild.js --watch",
     "test": "node test.js",
-    "vscode:prepublish": "npm run check-types && npm test && npm run compile",
+    "vscode:prepublish": "npm run check-types && npm run compile",
     "package": "npx --yes @vscode/vsce@3.9.2 package --no-dependencies"
   },
   "devDependencies": {
