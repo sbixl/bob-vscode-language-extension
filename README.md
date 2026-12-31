@@ -77,4 +77,4 @@ This also applies to regular `.ps1` files. The command **PowerShell: Show Extens
 
 ## Feedback
 
-Found a bug or missing a feature? Please [open an issue](https://github.com/sbixl/bob.buildtool.vscode.plugin/issues).
+Found a bug or missing a feature? Please [open an issue](https://github.com/sbixl/bob-vscode-language-extension/issues).

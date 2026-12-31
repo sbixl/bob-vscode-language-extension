@@ -95,12 +95,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/sbixl/bob.buildtool.vscode.plugin.git"
+    "url": "https://github.com/sbixl/bob-vscode-language-extension.git"
   },
   "author": "sbixl",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/sbixl/bob.buildtool.vscode.plugin/issues"
+    "url": "https://github.com/sbixl/bob-vscode-language-extension/issues"
   },
-  "homepage": "https://github.com/sbixl/bob.buildtool.vscode.plugin#readme"
+  "homepage": "https://github.com/sbixl/bob-vscode-language-extension#readme"
 }
