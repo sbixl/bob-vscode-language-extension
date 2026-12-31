@@ -37,6 +37,19 @@ export function yamlFile(layerRoot: string, dir: string, name: string): string {
     return path.join(layerRoot, dir, ...name.split("::")) + ".yaml";
 }
 
+/** Lists all YAML files in a directory of a project or layer and its subdirectories. Like in Bob, hidden files are ignored. */
+export async function listYamlFiles(layerRoot: string, dir: string): Promise<string[]> {
+    try {
+        const entries = await fs.readdir(path.join(layerRoot, dir), { recursive: true, withFileTypes: true });
+        return entries
+            .filter((entry) => !entry.isDirectory() && !entry.name.startsWith(".") && entry.name.endsWith(".yaml"))
+            .map((entry) => path.join(entry.parentPath, entry.name))
+            .sort();
+    } catch {
+        return [];
+    }
+}
+
 /** Reads a YAML mapping. Missing or unusable files yield an empty mapping, syntax errors are tolerated. */
 export async function readYamlMap(file: string): Promise<YamlMap> {
     try {

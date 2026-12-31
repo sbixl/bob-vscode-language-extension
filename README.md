@@ -13,7 +13,7 @@ Edit the scripts in your [Bob BuildTool](https://github.com/BobBuildTool/bob) re
 - **Syntax highlighting** for the scripts embedded in recipes and classes.
 - **Code completion** inside these scripts, provided by the language extensions you already use.
 - **Automatic language detection** that follows Bob's own rules, including inheritance, layers and `multiPackage`.
-- **Go to definition** for the recipes in `depends` and the classes in `inherit`.
+- **Go to definition** for the recipes in `depends`, the classes in `inherit` and the tools in `buildTools` and similar sections.
 
 If a recipe provides its scripts in several languages, each one is highlighted and completed in its own language:
 
@@ -44,9 +44,11 @@ The language of scripts with a suffix, such as `buildScriptBash`, `buildScriptPw
 
 ## Go to definition
 
-Ctrl+click (macOS: Cmd+click) a name, or press F12 on it, to open the file that defines it: the recipe for a package in `depends`, or the class for an entry of `inherit`. This works in recipes and classes and across layers.
+Ctrl+click (macOS: Cmd+click) a name, or press F12 on it, to open the file that defines it: the recipe for a package in `depends`, the class for an entry of `inherit`, or the `provideTools` entry for a tool in `checkoutTools`, `buildTools` or `packageTools` (also with the suffix `Weak`). This works in recipes and classes and across layers.
 
 For packages of a `multiPackage` recipe, the cursor is placed on the entry of the package. For names from the `aliases` directory, the alias file is opened.
+
+Several recipes can provide a tool with the same name. Which one Bob uses depends on the dependency tree, so VS Code lets you choose between all of them.
 
 ## Code completion
 

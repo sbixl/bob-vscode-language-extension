@@ -38,6 +38,15 @@ describe("findReference", () => {
         check("multiPackage:\n    a:\n        inherit: [f^oo]", "foo", "class");
     });
 
+    for (const section of ["checkoutTools", "buildTools", "packageTools", "checkoutToolsWeak", "buildToolsWeak", "packageToolsWeak"]) {
+        it(`finds tools in ${section}`, () => check(`${section}: [a, f^oo]`, "foo", "tool"));
+    }
+
+    it("finds conditional tools and tools in multiPackages", () => {
+        check('buildTools:\n    - name: f^oo\n      if: "$X"', "foo", "tool");
+        check("multiPackage:\n    a:\n        buildTools: [f^oo]", "foo", "tool");
+    });
+
     it("ignores everything else", () => {
         check("depends:\n    - name: foo\n      use: [to^ols]", undefined);
         check("depends:\n    - name: foo\n      alias: b^ar", undefined);
@@ -62,7 +71,7 @@ describe("findDefinitions", () => {
         await fs.rm(project, { recursive: true, force: true });
     });
 
-    /** Creates the given files and checks where a package or class is found, given as "file:line:character" with zero-based numbers. */
+    /** Creates the given files and checks where a package, class or tool is found, given as "file:line:character" with zero-based numbers. */
     async function check(files: Record<string, string>, name: string, expected: string[], from = "recipes/from.yaml", kind: BobReference["kind"] = "package"): Promise<void> {
         for (const [file, content] of Object.entries({ "config.yaml": "", "recipes/from.yaml": "", ...files })) {
             const target = path.join(project, file);
@@ -112,6 +121,21 @@ describe("findDefinitions", () => {
         // Classes have no multiPackages.
         await check(files, "foo-bar", [], undefined, "class");
         await check(files, "from", [], undefined, "class");
+    });
+
+    it("finds all providers of a tool", async () => {
+        const files = {
+            "config.yaml": "layers: [a]",
+            "recipes/x/one.yaml": "provideTools:\n    other: .\n    foo: usr/bin",
+            "recipes/two.yaml": "multiPackage:\n    a:\n        provideTools:\n            foo:\n                path: .\n    b:\n        provideTools: {foo: .}",
+            "classes/c.yaml": 'provideTools:\n    "foo": .',
+            "layers/a/recipes/three.yaml": "provideTools:\n    foo: .",
+            "layers/b/recipes/unused.yaml": "provideTools:\n    foo: .",
+            "recipes/.hidden.yaml": "provideTools:\n    foo: .",
+            "recipes/user.yaml": "buildTools: [foo]\nprovideTools:\n    foobar: foo",
+        };
+        await check(files, "foo", ["layers/a/recipes/three.yaml:1:4", "recipes/two.yaml:3:12", "recipes/two.yaml:6:23", "recipes/x/one.yaml:2:4", "classes/c.yaml:1:4"], undefined, "tool");
+        await check(files, "missing", [], undefined, "tool");
     });
 
     it("ignores missing packages, variables and invalid names", async () => {

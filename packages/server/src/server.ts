@@ -34,7 +34,7 @@ connection.onInitialized(() => {
     console.log("Bob Language Server initialized successfully.");
 });
 
-// Jumps from an entry of a "depends" or "inherit" section to the file that defines the package or class.
+// Jumps from an entry of a "depends", "inherit" or tools section to the place that defines the package, class or tool.
 connection.onDefinition(async ({ textDocument, position }): Promise<LocationLink[] | null> => {
     const document = documents.get(textDocument.uri);
     const reference = document && findReference(document.getText(), document.offsetAt(position));
