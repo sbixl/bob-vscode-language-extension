@@ -11,7 +11,7 @@ const documents = new TextDocuments(TextDocument);
 let refreshTimer: NodeJS.Timeout | undefined;
 
 // Custom request of the client. Returns null if the file does not belong to a Bob project.
-connection.onRequest("bob/scriptLanguage", async ({ uri }: { uri: string }): Promise<ScriptLanguage | null> => {
+connection.onRequest<ScriptLanguage | null, void>("bob/scriptLanguage", async ({ uri }: { uri: string }) => {
     return (await resolveScriptLanguage(fileURLToPath(uri))) ?? null;
 });
 

@@ -81,7 +81,9 @@ export function activate(context: ExtensionContext) {
             outputChannel.appendLine(`Could not determine the language of ${document.uri.toString()}: ${error instanceof Error ? error.message : String(error)}`);
         }
     };
-    const updateOpenDocuments = () => Promise.all(workspace.textDocuments.map(updateLanguage));
+    const updateOpenDocuments = async (): Promise<void> => {
+        await Promise.all(workspace.textDocuments.map(updateLanguage));
+    };
 
     context.subscriptions.push(client.onNotification(scriptLanguagesChangedNotification, updateOpenDocuments), workspace.onDidOpenTextDocument(updateLanguage));
     context.subscriptions.push(registerEmbeddedCompletion(context.globalStorageUri));
