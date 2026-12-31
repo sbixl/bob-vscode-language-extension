@@ -25,3 +25,21 @@ jobs:
       - run: npm run check-types
       - run: npm test
       - run: npm run compile
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run package
+      # Download the extension from the summary page of the workflow run.
+      - uses: actions/upload-artifact@v7
+        with:
+          path: "*.vsix"
+          archive: false
+          if-no-files-found: error
