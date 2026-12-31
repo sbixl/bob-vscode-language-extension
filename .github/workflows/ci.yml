@@ -3,6 +3,8 @@ name: CI
 on:
   push:
   pull_request:
+  # Adds the button "Run workflow" on GitHub. Only these runs offer the extension for download.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -39,6 +41,7 @@ jobs:
       - run: npm run package
       # Download the extension from the summary page of the workflow run.
       - uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch'
         with:
           path: "*.vsix"
           archive: false
