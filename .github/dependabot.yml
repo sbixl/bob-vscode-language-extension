@@ -7,6 +7,9 @@ updates:
     ignore:
       # Must not be newer than the VS Code version in "engines", otherwise the extension cannot be packaged.
       - dependency-name: "@types/vscode"
+      # Must match the Node.js version of the oldest supported VS Code version.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       # Major updates may need changes in the code and get a pull request of their own.
       npm:
