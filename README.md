@@ -11,6 +11,7 @@ Edit the scripts in your [Bob BuildTool](https://github.com/BobBuildTool/bob) re
 - **Syntax highlighting** for the scripts embedded in recipes and classes.
 - **Code completion** inside these scripts, provided by the language extensions you already use.
 - **Automatic language detection** that follows Bob's own rules, including inheritance, layers and `multiPackage`.
+- **Go to definition** for the recipes in `depends` and the classes in `inherit`.
 
 If a recipe provides its scripts in several languages, each one is highlighted and completed in its own language:
 
@@ -39,6 +40,12 @@ The language of scripts with a suffix, such as `buildScriptBash`, `buildScriptPw
 3. `scriptLanguage` in [`config.yaml`](https://bob-build-tool.readthedocs.io/en/latest/manual/configuration.html#configuration-config-scriptlanguage). Recipes in a layer use the `config.yaml` of that layer.
 4. Bash, which is Bob's default
 
+## Go to definition
+
+Ctrl+click (macOS: Cmd+click) a name, or press F12 on it, to open the file that defines it: the recipe for a package in `depends`, or the class for an entry of `inherit`. This works in recipes and classes and across layers.
+
+For packages of a `multiPackage` recipe, the cursor is placed on the entry of the package. For names from the `aliases` directory, the alias file is opened.
+
 ## Code completion
 
 Highlighting works out of the box. Completions come from the extension that is installed for the respective language:
@@ -54,6 +61,7 @@ Highlighting works out of the box. Completions come from the extension that is i
 - Scripts must be written as YAML block scalars (`|` or `>`).
 - If the packages of a `multiPackage` recipe use different languages, all scripts without a suffix in that file are treated as the language that applies to the top level of the recipe.
 - A class file does not reveal which recipes inherit the class. Its scripts without a suffix use the `scriptLanguage` of the class or its parent classes, or else the one in `config.yaml`, even if an inheriting recipe sets a different language.
+- Dependencies whose name contains a variable or function call, such as `toolchain-${ARCH}`, cannot be followed.
 
 ## Troubleshooting
 

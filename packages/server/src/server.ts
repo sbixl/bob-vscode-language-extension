@@ -1,8 +1,11 @@
-import { fileURLToPath } from "node:url";
-import { createConnection, DocumentDiagnosticReportKind, InitializeParams, InitializeResult, ProposedFeatures, TextDocumentSyncKind } from "vscode-languageserver/node";
-import { resolveScriptLanguage, ScriptLanguage } from "./scriptLanguage";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { createConnection, DocumentDiagnosticReportKind, InitializeParams, InitializeResult, LocationLink, ProposedFeatures, TextDocuments, TextDocumentSyncKind } from "vscode-languageserver/node";
+import { TextDocument } from "vscode-languageserver-textdocument";
+import { findDefinitions, findReference, resolveScriptLanguage, ScriptLanguage } from "bob-language-core";
 
 const connection = createConnection(ProposedFeatures.all);
+/** Contents of the open documents, including unsaved changes. */
+const documents = new TextDocuments(TextDocument);
 
 /** Pending notification about changed files, see onDidChangeWatchedFiles. */
 let refreshTimer: NodeJS.Timeout | undefined;
@@ -17,6 +20,7 @@ connection.onInitialize((params: InitializeParams) => {
     const result: InitializeResult = {
         capabilities: {
             textDocumentSync: TextDocumentSyncKind.Incremental,
+            definitionProvider: true,
             diagnosticProvider: {
                 interFileDependencies: false,
                 workspaceDiagnostics: false,
@@ -28,6 +32,27 @@ connection.onInitialize((params: InitializeParams) => {
 
 connection.onInitialized(() => {
     console.log("Bob Language Server initialized successfully.");
+});
+
+// Jumps from an entry of a "depends" or "inherit" section to the file that defines the package or class.
+connection.onDefinition(async ({ textDocument, position }): Promise<LocationLink[] | null> => {
+    const document = documents.get(textDocument.uri);
+    const reference = document && findReference(document.getText(), document.offsetAt(position));
+    if (!reference) {
+        return null;
+    }
+    const definitions = await findDefinitions(fileURLToPath(textDocument.uri), reference);
+    return definitions.map(({ file, line, character }) => {
+        const start = { line, character };
+        const targetRange = { start, end: start };
+        return {
+            // Without this range, VS Code would underline only a part of names like "foo::bar-baz".
+            originSelectionRange: { start: document.positionAt(reference.start), end: document.positionAt(reference.end) },
+            targetUri: pathToFileURL(file).toString(),
+            targetRange,
+            targetSelectionRange: targetRange,
+        };
+    });
 });
 
 connection.onDidChangeWatchedFiles(() => {
@@ -51,5 +76,6 @@ connection.languages.diagnostics.on(async (params) => {
     };
 });
 
+documents.listen(connection);
 // Listen on the connection
 connection.listen();

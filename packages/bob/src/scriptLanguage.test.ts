@@ -3,7 +3,8 @@ import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { resolveScriptLanguage, ScriptLanguage } from "./scriptLanguage";
+import type { ScriptLanguage } from "./model/scriptLanguage";
+import { resolveScriptLanguage } from "./scriptLanguage";
 
 const RECIPE = "recipes/foo.yaml";
 

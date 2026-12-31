@@ -1,7 +1,7 @@
 {
   "name": "bob-buildtool-language-extension",
   "displayName": "Bob BuildTool Language Extension",
-  "description": "Syntax highlighting and code completion for Bash, PowerShell and Python scripts in Bob BuildTool YAML files",
+  "description": "Syntax highlighting and code completion for Bash, PowerShell and Python scripts in Bob BuildTool YAML files, and navigation between recipes and classes",
   "version": "0.0.1",
   "publisher": "sbixl",
   "engines": {
